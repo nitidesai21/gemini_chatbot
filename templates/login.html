@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Chatbot</title>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:700,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+            font-family: 'Roboto', sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-container {
+            background: rgba(0,0,0,0.35);
+            padding: 40px 30px 30px 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            width: 350px;
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 18px;
+            font-size: 2em;
+            letter-spacing: 1px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        input[type="text"], input[type="password"] {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-size: 1em;
+            margin-bottom: 8px;
+        }
+        input[type="text"]:focus, input[type="password"]:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #43cea2;
+        }
+        .btn {
+            background: #fff;
+            color: #185a9d;
+            padding: 12px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+        }
+        .btn:hover {
+            background: #185a9d;
+            color: #fff;
+        }
+        .message {
+            margin-top: 10px;
+            color: #ffe6e6;
+            font-size: 1em;
+        }
+        .back-link {
+            display: block;
+            margin-top: 18px;
+            color: #fff;
+            text-decoration: underline;
+            font-size: 0.95em;
+            transition: color 0.3s;
+        }
+        .back-link:hover {
+            color: #43cea2;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Login to Chatbot</h2>
+        <form method="post">
+            <input type="text" name="username" placeholder="Username" required autocomplete="off">
+            <input type="password" name="password" placeholder="Password" required autocomplete="off">
+            <button type="submit" class="btn">Login</button>
+        </form>
+        {% if message %}
+            <div class="message">{{ message }}</div>
+        {% endif %}
+        <a href="{{ url_for('register_user') }}" class="back-link">Don't have an account? Register</a>
+    </div>
+</body>
+</html>
